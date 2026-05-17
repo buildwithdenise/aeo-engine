@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lori — AI Clarity Audit | Bizbolster × Sproutware</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0D2B45;
+    --teal: #2BB5A0;
+    --teal-light: #3DD4BC;
+    --coral: #E8705A;
+    --coral-light: #F08570;
+    --white: #FFFFFF;
+    --off-white: #F5F9F8;
+    --gray: #8a9ab0;
+    --light-gray: #e8edf2;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a1f33;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .deck-wrapper { width: 100%; max-width: 960px; }
+
+  .slide {
+    display: none;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    min-height: 540px;
+    position: relative;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  /* HEADER */
+  .slide-header {
+    background: var(--navy);
+    padding: 26px 40px 22px;
+  }
+  .slide-header .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .slide-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+  }
+  .slide-header h1 span.teal { color: var(--teal); }
+  .slide-header h1 span.coral { color: var(--coral-light); }
+  .slide-header .accent-line {
+    width: 48px; height: 3px;
+    background: var(--coral);
+    margin-top: 14px;
+    border-radius: 2px;
+  }
+
+  /* BODY */
+  .slide-body {
+    padding: 30px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--off-white);
+  }
+
+  /* COVER */
+  .slide.cover .cover-inner {
+    background: var(--navy);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide.cover .cover-inner::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(43,181,160,0.07);
+  }
+  .slide.cover .cover-inner::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(232,112,90,0.07);
+  }
+  .cover-logo { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 28px; }
+  .cover-title { font-size: 38px; font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 14px; }
+  .cover-title span { color: var(--teal); }
+  .cover-subtitle { font-size: 15px; color: rgba(255,255,255,0.55); font-weight: 400; margin-bottom: 36px; line-height: 1.65; max-width: 480px; }
+  .cover-tag { display: inline-block; background: rgba(232,112,90,0.15); border: 1px solid rgba(232,112,90,0.35); color: var(--coral-light); font-size: 11px; font-weight: 600; letter-spacing: 1px; padding: 8px 20px; border-radius: 40px; }
+  .cover-footer { background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.08); padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .cover-footer span { font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 500; }
+
+  /* TYPOGRAPHY */
+  .lead { font-size: 16px; font-weight: 500; color: var(--navy); line-height: 1.65; margin-bottom: 22px; }
+  .lead strong { color: var(--teal); }
+  .lead em { color: var(--coral); font-style: normal; font-weight: 600; }
+
+  /* PAIN → SOLUTION LAYOUT */
+  .pain-solution {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .pain-box {
+    background: rgba(232,112,90,0.07);
+    border: 1px solid rgba(232,112,90,0.2);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .pain-box .box-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 8px;
+  }
+  .pain-box p { font-size: 13px; color: #4a3530; line-height: 1.6; }
+  .solution-box {
+    background: rgba(43,181,160,0.07);
+    border: 1px solid rgba(43,181,160,0.2);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .solution-box .box-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 8px;
+  }
+  .solution-box p { font-size: 13px; color: #1a3a35; line-height: 1.6; }
+
+  /* CARDS */
+  .card-grid { display: grid; gap: 14px; }
+  .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .card.coral { border-left-color: var(--coral); }
+  .card.navy { border-left-color: var(--navy); }
+  .card h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .card p { font-size: 12.5px; color: #5a6a7a; line-height: 1.55; }
+  .card .card-icon { font-size: 20px; margin-bottom: 8px; }
+  .card .tag {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; background: rgba(43,181,160,0.1); color: var(--teal);
+    padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+  }
+  .card .tag.coral-tag { background: rgba(232,112,90,0.1); color: var(--coral); }
+
+  /* STEPS */
+  .step-list { display: flex; flex-direction: column; gap: 10px; }
+  .step { display: flex; align-items: flex-start; gap: 14px; background: var(--white); padding: 13px 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .step-num { min-width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-num.coral { background: var(--coral); }
+  .step-content h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .step-content p { font-size: 12px; color: #6a7a8a; line-height: 1.5; }
+
+  /* SKILL CARD — pain point slide layout */
+  .skill-slide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .output-row {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .output-row .stat { text-align: center; min-width: 100px; }
+  .output-row .stat .num { font-size: 26px; font-weight: 800; color: var(--teal); display: block; }
+  .output-row .stat .label { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .output-row .divider { width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+  .output-row p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; flex: 1; }
+  .output-row strong { color: var(--teal); }
+
+  /* DIAGRAM */
+  .diagram { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; margin: 10px 0 20px; }
+  .diagram-node { background: var(--white); border: 2px solid var(--teal); border-radius: 10px; padding: 14px 16px; text-align: center; min-width: 110px; box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+  .diagram-node.highlight { border-color: var(--coral); background: var(--navy); }
+  .diagram-node.highlight .node-title, .diagram-node.highlight .node-sub { color: var(--white); }
+  .diagram-node .node-icon { font-size: 20px; margin-bottom: 5px; }
+  .diagram-node .node-title { font-size: 12px; font-weight: 700; color: var(--navy); }
+  .diagram-node .node-sub { font-size: 10.5px; color: var(--gray); margin-top: 3px; }
+  .diagram-arrow { font-size: 18px; color: var(--teal); padding: 0 6px; font-weight: 700; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table thead tr { background: var(--navy); color: var(--white); }
+  .data-table thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.5px; }
+  .data-table tbody tr { border-bottom: 1px solid var(--light-gray); background: var(--white); }
+  .data-table tbody tr:nth-child(even) { background: #f0f6f5; }
+  .data-table tbody td { padding: 10px 14px; color: #3a4a5a; vertical-align: top; }
+  .data-table .teal-cell { color: var(--teal); font-weight: 600; }
+  .data-table .coral-cell { color: var(--coral); font-weight: 600; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box { background: var(--navy); border-radius: 10px; padding: 18px 22px; margin-top: 16px; }
+  .highlight-box p { color: rgba(255,255,255,0.8); font-size: 13.5px; line-height: 1.65; }
+  .highlight-box strong { color: var(--teal); }
+  .highlight-box .big-stat { font-size: 26px; font-weight: 800; color: var(--teal); display: block; margin-bottom: 4px; }
+
+  /* CALLOUT */
+  .callout { background: linear-gradient(135deg, rgba(43,181,160,0.08), rgba(43,181,160,0.03)); border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 14px 0; font-size: 14px; font-style: italic; color: var(--navy); line-height: 1.65; }
+
+  /* PILL */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; }
+  .pill.teal { background: rgba(43,181,160,0.1); color: var(--teal); border: 1px solid rgba(43,181,160,0.2); }
+  .pill.coral { background: rgba(232,112,90,0.1); color: var(--coral); border: 1px solid rgba(232,112,90,0.2); }
+  .pill.navy { background: rgba(13,43,69,0.07); color: var(--navy); border: 1px solid rgba(13,43,69,0.12); }
+
+  /* PRICING */
+  .price-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .price-card { background: var(--white); border-radius: 12px; padding: 20px 18px; text-align: center; box-shadow: 0 3px 12px rgba(0,0,0,0.07); border-top: 4px solid var(--teal); }
+  .price-card.featured { border-top-color: var(--coral); background: var(--navy); }
+  .price-card .price-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 5px; }
+  .price-card.featured .price-label { color: var(--coral-light); }
+  .price-card .price-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .price-card.featured .price-name { color: var(--white); }
+  .price-card .price-amount { font-size: 22px; font-weight: 800; color: var(--teal); margin-bottom: 3px; }
+  .price-card.featured .price-amount { color: var(--coral-light); }
+  .price-card .price-period { font-size: 11px; color: var(--gray); margin-bottom: 10px; }
+  .price-card .price-desc { font-size: 12px; color: #5a6a7a; line-height: 1.5; }
+  .price-card.featured .price-desc { color: rgba(255,255,255,0.55); }
+
+  /* CLOSING */
+  .closing-inner { flex: 1; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 40px; text-align: center; }
+  .closing-inner h2 { font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+  .closing-inner h2 span { color: var(--teal); }
+  .closing-inner > p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 480px; margin: 0 auto 28px; }
+  .next-steps-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .next-step-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 16px 18px; text-align: left; min-width: 175px; max-width: 210px; }
+  .next-step-item .step-icon { font-size: 18px; margin-bottom: 7px; }
+  .next-step-item h4 { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+  .next-step-item p { font-size: 11.5px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .contact-line { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .contact-line a { color: var(--teal); text-decoration: none; }
+
+  /* TWO-COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* NAV */
+  .nav-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding: 0 4px; }
+  .nav-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 10px 22px; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .nav-btn:hover { background: rgba(255,255,255,0.18); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .slide-counter { font-family: 'Poppins', sans-serif; font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 500; }
+  .progress-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-bottom: 14px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width 0.3s ease; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .mt-sm { margin-top: 10px; }
+  .mt-md { margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="deck-wrapper">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:7.14%"></div></div>
+
+  <!-- ─── SLIDE 1: COVER ─── -->
+  <div class="slide cover active" id="slide-1">
+    <div class="cover-inner">
+      <div class="cover-logo">Sproutware Systems × Bizbolster</div>
+      <div class="cover-title">The <span>AEO Engine</span></div>
+      <div class="cover-subtitle">An AI-powered operating system for your SEO/AEO practice.</div>
+      <div class="cover-tag">AEO/SEO Systems</div>
+    </div>
+    <div class="cover-footer">
+      <span>Prepared by Denise Klein · Sproutware Systems</span>
+      <span>May 2026</span>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 2: THE REAL PROBLEM ─── -->
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 01 · The Real Problem</div>
+      <h1>It's not that Harry's plan is too big.<br><span class="teal">It's that it assumes labor you don't have.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">You're a web designer doing SEO/AEO work — not a content team, not a dev shop. Here's where the hours actually disappear.</p>
+      <div class="card-grid cols-2">
+        <div class="card coral">
+          <div class="card-icon">📄</div>
+          <h3>Schema: you're coding it by hand</h3>
+          <p>14 schema types. Each one manually written, validated, and chased through Harry for confirmation. Every new client, you start from zero again.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">📝</div>
+          <h3>Blog FAQs: 63 posts means reading 63 posts</h3>
+          <p>You said it yourself — "AI is not going to open each blog and look at it." So you're either not doing this yet, or it's taking hours you don't have.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">✍️</div>
+          <h3>New content: a content team's workload</h3>
+          <p>14 pillar articles, 34 Q&A rewrites, location pages. Harry designed this for a team. You're executing it solo on top of everything else.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">🔄</div>
+          <h3>No repeatable system — every client restarts</h3>
+          <p>What you build for Summerlin should work for Tropical, and the next financial services client after that. Right now, it doesn't transfer automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 3: WHAT WE'RE ACTUALLY BUILDING ─── -->
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 02 · What We're Building</div>
+      <h1>Not a document of prompts.<br><span class="teal">A system you install and run.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">What we're delivering is a <strong>plugin</strong> — a set of AI-powered skills that live in your workspace, already know your client, and run the workflows for you. You trigger it, review the output, paste it in.</p>
+      <div class="card-grid cols-3 mt-sm">
+        <div class="card">
+          <div class="card-icon">🧩</div>
+          <h3>9 Skills</h3>
+          <p>One per workflow. Blog FAQs, schema generation, content drafting, rewrites, location pages, monthly reporting — each one purpose-built.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗂️</div>
+          <h3>Client Context Built In</h3>
+          <p>Onboard a client once. Every skill already knows their NAP, credentials, services, compliance rules, and Harry's plan before you type a word.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">♻️</div>
+          <h3>Works for Every Client</h3>
+          <p>Summerlin today. Tropical next. Any financial services or local business client after that — same plugin, new client context.</p>
+        </div>
+      </div>
+      <div class="highlight-box mt-md">
+        <p>We're not building you a tutorial — we're installing the actual operating system, walking you through it on Summerlin, and handing you the keys. <strong>You leave the setup session with a working system, not a plan to build one.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 4: HOW YOU ONBOARD A CLIENT ─── -->
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 03 · The Foundation</div>
+      <h1>Every client starts here.<br><span class="teal">Run it once. It knows them forever.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">The first skill is <strong>New SEO Client</strong>. You run it when you take on any new client. It asks you a set of structured intake questions, then builds the client's AI "brain" — so every other skill starts with full context already loaded.</p>
+      <div class="two-col">
+        <div>
+          <div class="section-label">What it collects</div>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content"><h4>Business info + NAP</h4><p>Name, address, phone, service areas, hours — the consistent block that goes across every directory and schema.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content"><h4>Credentials + compliance contact</h4><p>For financial clients: licenses, advisor names, years of experience, who signs off on content before it publishes.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content"><h4>Services, URLs, target locations</h4><p>Existing site structure, priority pages, where the location pages will go.</p></div>
+            </div>
+            <div class="step">
+              <div class="step-num coral">4</div>
+              <div class="step-content"><h4>Harry's plan + any advisor notes</h4><p>Upload the strategy doc. Now every skill that runs is aligned to the actual plan — not a generic workflow.</p></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">What you get</div>
+          <div class="card" style="margin-bottom:12px;">
+            <h3>A Claude Project, pre-configured</h3>
+            <p>System prompt already written with the client's context. Open it, and Claude already knows who Stacy is, what IAR credentials mean, and what the compliance rules are.</p>
+          </div>
+          <div class="card">
+            <h3>A client folder structure</h3>
+            <p>Organized by content, schema, reports. Same structure for every client — so you always know where everything is, no matter how many clients you're running.</p>
+          </div>
+          <div class="callout" style="margin-top:12px; font-style:normal; font-size:13px;">
+            For Summerlin: this is what you'd set up in the first session. Everything else builds on it.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 5: BLOG FAQ FACTORY ─── -->
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 04 · Skill: Blog FAQ Factory</div>
+      <h1><span class="coral">"AI can't open each blog and look at it."</span><br><span class="teal">Actually, it can. Here's how.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <div class="pain-solution" style="margin-bottom:14px;">
+        <div class="pain-box">
+          <div class="box-label">The Pain</div>
+          <p>63 Summerlin blog posts. Each one needs specific, on-topic FAQs — not generic ones. Reading each post and writing FAQs by hand is 31–47 hours of work. So it doesn't get done.</p>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">What the Skill Does</div>
+          <p>You paste in a blog post (or give it the URL). It reads the content, generates 3–5 specific Q&As tied to that post's actual topic, then outputs the FAQPage JSON-LD ready to paste into Duda. You review. You paste. Done.</p>
+        </div>
+      </div>
+      <div class="step-list" style="flex-direction:row; gap:10px;">
+        <div class="step" style="flex:1; flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="step-num">1</div>
+          <div class="step-content"><h4>Feed it the post</h4><p>Paste text or URL. It reads and summarizes the topic automatically.</p></div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--teal);font-size:20px;padding:0 4px;">→</div>
+        <div class="step" style="flex:1; flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="step-num">2</div>
+          <div class="step-content"><h4>Get the Q&As</h4><p>3–5 specific questions + 40–60 word answers in Harry's exact answer-first format.</p></div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--teal);font-size:20px;padding:0 4px;">→</div>
+        <div class="step" style="flex:1; flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="step-num">3</div>
+          <div class="step-content"><h4>Get the JSON-LD</h4><p>FAQPage schema, formatted and ready. Paste into Duda's custom HTML widget.</p></div>
+        </div>
+        <div style="display:flex;align-items:center;color:var(--teal);font-size:20px;padding:0 4px;">→</div>
+        <div class="step" style="flex:1; flex-direction:column; align-items:flex-start; gap:6px;">
+          <div class="step-num coral">4</div>
+          <div class="step-content"><h4>You review + paste</h4><p>Quick accuracy check. Stacy signs off on financial claims. Into Duda.</p></div>
+        </div>
+      </div>
+      <div class="output-row mt-md">
+        <div class="stat"><span class="num">63</span><span class="label">Summerlin blogs</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="num">7 hrs</span><span class="label">with this skill</span></div>
+        <div class="divider"></div>
+        <div class="stat"><span class="num coral-cell" style="color:var(--coral-light); font-size:26px; font-weight:800; display:block;">47 hrs</span><span class="label">doing it manually</span></div>
+        <div class="divider"></div>
+        <p>Run 10 posts per session. The entire Summerlin blog backlog is done in 7 sessions. <strong>This is your May 28 deliverable.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 6: SCHEMA GENERATOR ─── -->
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 05 · Skill: Schema Generator</div>
+      <h1>Zero structured data on the site today.<br><span class="teal">14 schema types. AI generates all of them.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <div class="pain-solution" style="margin-bottom:14px;">
+        <div class="pain-box">
+          <div class="box-label">The Pain</div>
+          <p>You're writing JSON-LD by hand, chasing Harry to validate it, discovering errors after the fact. Every new schema type is research + manual coding. And Summerlin needs 14 types.</p>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">What the Skill Does</div>
+          <p>Tell it the schema type and the client. It generates valid JSON-LD using the client's actual NAP, credentials, and services — already loaded from the onboarding. Includes a validation reminder before you touch Duda.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="section-label">Priority Order for Summerlin</div>
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Organization + LocalBusiness/FinancialService</h4><p>Homepage. Fixes the "Summerlin, Las Vegas" disambiguation issue immediately.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Person — Stacy + Keith</h4><p>29 years experience, IAR credentials, awards — structured and schema-marked. E-E-A-T signal AI systems weight heavily for YMYL content.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-content"><h4>FAQPage + Article</h4><p>Runs alongside the Blog FAQ Factory — every batch of FAQs gets its schema block too.</p></div></div>
+            <div class="step"><div class="step-num coral">4</div><div class="step-content"><h4>FinancialProduct, Service, Review, and 7 more</h4><p>Months 2–6. Same skill, different type input. No new learning curve.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">How it lands in Duda</div>
+          <div class="card" style="margin-bottom:12px;">
+            <h3>FAQ content → Duda native FAQ widget</h3>
+            <p>The Q&As paste into Duda's built-in FAQ widget. Clean, no custom code needed.</p>
+          </div>
+          <div class="card">
+            <h3>JSON-LD schema → Custom HTML widget</h3>
+            <p>All structured data goes in via Duda's custom HTML block. Claude generates it; you paste it. Google's Rich Results Test confirms it's valid before you leave the page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 7: CONTENT PRODUCER ─── -->
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 06 · Skill: Content Producer</div>
+      <h1>14 pillar articles. 34 Q&A targets.<br><span class="teal">AI drafts. You and Stacy finalize.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <div class="pain-solution" style="margin-bottom:16px;">
+        <div class="pain-box">
+          <div class="box-label">The Pain</div>
+          <p>Harry's plan calls for 14 long-form pillar articles (2,500–4,000 words each) and 34 conversational Q&A answers — all financial services content that needs to be accurate, compliant, and optimized. That's a full-time content writer's workload.</p>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">What the Skill Does</div>
+          <p>Feed it a target keyword, word count, schema type, and internal link targets — all already in Harry's spreadsheet. It drafts the full article or Q&A answer. You and Stacy review for accuracy and financial compliance. Claude does the structure and volume; Stacy provides the expertise.</p>
+        </div>
+      </div>
+      <div class="card-grid cols-3">
+        <div class="card">
+          <div class="tag">Month 1</div>
+          <h3>Complete Guide to Retiring in Florida</h3>
+          <p>3,000–4,000 words. First major pillar. AI drafts the structure, research, and AEO-optimized format. Stacy adds the nuance from 29 years in NE Florida.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Ongoing</div>
+          <h3>34 Conversational Q&A Targets</h3>
+          <p>Verbatim H2 questions with 40–60 word direct answers — the exact format Harry specified for AI citation. Batched and drafted in one session per 10 questions.</p>
+        </div>
+        <div class="card" style="border-left-color: var(--teal); background: var(--navy);">
+          <div class="tag" style="background: rgba(61,212,188,0.2); color: var(--teal-light);">Built In</div>
+          <h3 style="color: var(--white);">Compliance Flag</h3>
+          <p style="color: rgba(255,255,255,0.7);">Every content output ends with a reminder: financial content needs Stacy or Keith's sign-off before it publishes. Non-negotiable — built into the skill.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 8: ANSWER-FIRST REWRITE ─── -->
+  <div class="slide" id="slide-8">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 07 · Skill: Answer-First Rewrite</div>
+      <h1>Harry said "just tell AI to rewrite it."<br><span class="teal">Here's the exact workflow that actually does that.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <div class="pain-solution" style="margin-bottom:16px;">
+        <div class="pain-box">
+          <div class="box-label">The Pain</div>
+          <p>Harry's instruction: "rewrite in answer-first format." Simple to say, hard to execute consistently. Without a structured approach, every rewrite is a judgment call — and the output varies depending on who's doing it.</p>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">What the Skill Does</div>
+          <p>Takes any existing page and its target query from Harry's Q&A Targets sheet. Outputs the 40–60 word answer-first opening exactly as Harry specified, plus a restructured H2/H3 layout. Same result every time, for any page on any client's site.</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-bottom:14px;">
+        <p><strong>What "answer-first format" actually means:</strong> The page opens with a direct, complete answer to the target query in 40–60 words — before any context, backstory, or navigation. AI search engines extract this as the cited answer. The rest of the page provides depth. Harry's 34 Q&A targets are all candidates for this treatment.</p>
+      </div>
+      <div class="card-grid cols-2">
+        <div class="card">
+          <h3>Input: existing page + target query</h3>
+          <p>Example: Annuities page + "What is a fixed indexed annuity?" The skill already knows the page content and Stacy's credentials from the client project.</p>
+        </div>
+        <div class="card">
+          <h3>Output: rewritten opening + restructured H2/H3s</h3>
+          <p>Ready to paste into Duda. Harry reviews the structure; Stacy reviews the financial accuracy. You implement. Done.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 9: MONTHLY SYSTEM ─── -->
+  <div class="slide" id="slide-9">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 08 · Skills: Citation Tester + Monthly Report</div>
+      <h1>No more reinventing the wheel<br><span class="teal">every month.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <div class="pain-solution" style="margin-bottom:14px;">
+        <div class="pain-box">
+          <div class="box-label">The Pain</div>
+          <p>Every month restarts from scratch — what did we do, is it working, what's next? Harry tests citations manually with a query list. There's no client-facing report template, no consistent tracking.</p>
+        </div>
+        <div class="solution-box">
+          <div class="box-label">What These Skills Do</div>
+          <p>Citation Tester generates a 20-query test list specific to the client's topics and tracks which AI systems are citing them month over month. Monthly Report pulls everything into a clean client-facing summary — KPIs, what was completed, what's next.</p>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Week</th><th>Skill</th><th>What Happens</th><th>Time (with AI)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="teal-cell">Week 1</td><td>Blog FAQ Factory</td><td>Batch 10 blog posts + draft new content</td><td>3–4 hrs</td></tr>
+          <tr><td class="teal-cell">Week 2</td><td>Schema Generator</td><td>Schema for new content · implement in Duda</td><td>2–3 hrs</td></tr>
+          <tr><td class="teal-cell">Week 3</td><td>Answer-First Rewrite</td><td>Rewrite 2–3 target pages · Q&A targets</td><td>2–3 hrs</td></tr>
+          <tr><td class="teal-cell">Week 4</td><td>Citation Tester + Monthly Report</td><td>Compliance review · citation test · client report</td><td>2–3 hrs</td></tr>
+          <tr><td style="font-weight:700;color:var(--navy);">Total</td><td colspan="2" style="font-weight:700;color:var(--navy);">Full AEO retainer month</td><td class="teal-cell" style="font-weight:800;font-size:15px;">9–13 hrs</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box mt-md" style="padding:14px 20px;">
+        <p>Manual equivalent with no AI: <strong style="color:var(--coral-light);">35–50 hours/month.</strong> The time savings are the pricing case — for Summerlin and for every client retainer you build after this.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 10: WHAT AI CAN'T DO ─── -->
+  <div class="slide" id="slide-10">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 09 · Honest Picture</div>
+      <h1>What AI <span class="coral">can't</span> do —<br>and why that's fine.</h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">This is a realistic system. Your hands are still in it — just in the places where your judgment actually matters.</p>
+      <div class="card-grid cols-2">
+        <div class="card coral">
+          <div class="card-icon">🚫</div>
+          <h3>Go into Duda and paste</h3>
+          <p>Every schema block and FAQ still gets manually placed. AI generates the content; you put it where it belongs. Duda doesn't have this kind of AI integration yet.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">🚫</div>
+          <h3>Validate schema rendering</h3>
+          <p>Google's Rich Results Test and Harry's validation tool are still the checkpoints. AI produces valid JSON-LD — you confirm it's rendering correctly before moving on.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">🚫</div>
+          <h3>Financial compliance sign-off</h3>
+          <p>Stacy or Keith review everything client-facing before it publishes. AI drafts; humans approve. This is non-negotiable for YMYL content and it's built into every skill.</p>
+        </div>
+        <div class="card coral">
+          <div class="card-icon">🚫</div>
+          <h3>Replace Stacy's expertise</h3>
+          <p>29 years of experience, client relationships, and local market knowledge can't be generated. That's also the E-E-A-T signal AI systems weight most heavily for financial content.</p>
+        </div>
+      </div>
+      <div class="callout mt-md">
+        The goal isn't to remove you from the work — it's to remove you from the work that doesn't require your expertise. Schema coding doesn't need Lori's brain. Knowing what Stacy's clients actually worry about does.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 11: FIRST 30 DAYS ─── -->
+  <div class="slide" id="slide-11">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 10 · Action Plan</div>
+      <h1>Before May 28 —<br><span class="teal">what you show up with.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">Summerlin's first marketing meeting is May 28. These are the four things that have to be in place before you walk in.</p>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Install the plugin · run New SEO Client for Summerlin</h4>
+            <p>One session with Denise. You get Cowork set up, the plugin installed, and Summerlin's client project built — NAP, Stacy's credentials, Harry's plan, all of it loaded. ~2 hours together.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Blog FAQ Factory — first 5 Summerlin posts</h4>
+            <p>Pick any 5 posts. Run the skill. You'll have 5 blog posts with specific, on-topic FAQs and JSON-LD ready to paste — your proof-of-concept and your concrete May 28 deliverable.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Homepage + Person schema</h4>
+            <p>Organization + LocalBusiness/FinancialService on the homepage. Person schema for Stacy and Keith. Fixes the "Summerlin, Las Vegas" disambiguation issue Harry flagged. Highest-leverage technical move you can make right now.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num coral">4</div>
+          <div class="step-content">
+            <h4>NAP audit — clean up the old address</h4>
+            <p>Old SR 200 address is still on Manta, Yellow Pages, Nextdoor. One skill session generates the consistent NAP block. You paste it to each directory. Half an hour, done.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 12: WHAT THIS GROWS INTO ─── -->
+  <div class="slide" id="slide-12">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 11 · The Bigger Picture</div>
+      <h1>Summerlin is client one.<br><span class="teal">The system works for all of them.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">Once this is set up on Summerlin, every new SEO/AEO client you take on gets the same system. <strong>Same plugin, new client context.</strong> No rebuilding from scratch.</p>
+      <div class="two-col" style="margin-bottom:16px;">
+        <div>
+          <div class="section-label">How it grows</div>
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-content"><h4>New client comes on</h4><p>Run New SEO Client. Answer the intake. Their project is built in one session.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Run the same skills</h4><p>Blog FAQ Factory, Schema Generator, Content Producer — same triggers, different client context. The skills already know how to work for financial services.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-content"><h4>The system gets sharper over time</h4><p>Every time you refine a prompt — "add this line so it handles vague blog titles better" — that improvement carries to every client. The system learns as you run it.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">What you can charge for this</div>
+          <div class="price-row" style="grid-template-columns:1fr; gap:10px;">
+            <div class="price-card" style="text-align:left; padding:14px 18px;">
+              <div class="price-label">Setup</div>
+              <div class="price-name">AI Visibility Sprint</div>
+              <div class="price-amount" style="font-size:18px;">$2,500–$3,500</div>
+              <div class="price-desc">Full onboarding, plugin install, Month 1 execution + walkthrough. One-time per client.</div>
+            </div>
+            <div class="price-card featured" style="text-align:left; padding:14px 18px;">
+              <div class="price-label">Ongoing</div>
+              <div class="price-name">AI Visibility Retainer</div>
+              <div class="price-amount" style="font-size:18px;">$750–$1,200/mo</div>
+              <div class="price-desc">Monthly workflow: content, schema, citation testing, report. 9–13 hrs of your time vs. 35–50 hrs manual.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 13: WHAT YOU NEED ─── -->
+  <div class="slide" id="slide-13">
+    <div class="slide-header">
+      <div class="eyebrow">Slide 12 · What You Need</div>
+      <h1>Simple setup.<br><span class="teal">One session to get you running.</span></h1>
+      <div class="accent-line"></div>
+    </div>
+    <div class="slide-body">
+      <p class="lead">Three things to have before we sit down together. That's it.</p>
+      <div class="card-grid cols-3" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3>Claude Pro</h3>
+          <p>$20/month. This is the AI that powers all 9 skills — better JSON-LD generation, persistent client context, and financial content quality that ChatGPT doesn't match for this use case.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💻</div>
+          <h3>Cowork Desktop App</h3>
+          <p>Free download. This is where the plugin lives and where you run the skills. Denise walks you through install in the first session.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Summerlin Intake Info</h3>
+          <p>Current NAP, Stacy + Keith credentials, service list, existing URLs, Harry's plan doc. You already have most of this — we pull it together in the New SEO Client session.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <p><strong>What Denise handles:</strong> Plugin build, skill setup, onboarding session, and walking you through Summerlin's first workflow run together. You leave that session with a working system — not a plan to build one.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SLIDE 14: CLOSING ─── -->
+  <div class="slide cover" id="slide-14">
+    <div class="closing-inner">
+      <h2>Three moves <span>before May 28</span></h2>
+      <p>Everything else can wait. These three get you into Summerlin's marketing meeting with something real to show — and with the system running underneath it.</p>
+      <div class="next-steps-row">
+        <div class="next-step-item">
+          <div class="step-icon">🗂️</div>
+          <h4>Book the setup session</h4>
+          <p>Cowork install + Summerlin onboarded. ~2 hours together. You leave with the plugin running.</p>
+        </div>
+        <div class="next-step-item">
+          <div class="step-icon">📝</div>
+          <h4>Run FAQ Factory on 5 blogs</h4>
+          <p>Pick any 5 Summerlin posts. FAQs + JSON-LD ready to paste before May 28.</p>
+        </div>
+        <div class="next-step-item">
+          <div class="step-icon">⚙️</div>
+          <h4>Homepage schema live</h4>
+          <p>Organization + Person schema. Fixes the disambiguation issue. Highest-leverage move on the site right now.</p>
+        </div>
+      </div>
+      <div class="contact-line">Let's talk. <a href="mailto:denise@sproutwaresystems.com">denise@sproutwaresystems.com</a></div>
+    </div>
+    <div class="cover-footer">
+      <span>Sproutware Systems · AI Clarity Audit</span>
+      <span>Bizbolster × Summerlin Benefits Consulting</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Back</button>
+    <span class="slide-counter" id="slideCounter">1 / 14</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+  let current = 1;
+  const total = 14;
+
+  function changeSlide(dir) {
+    document.getElementById('slide-' + current).classList.remove('active');
+    current += dir;
+    document.getElementById('slide-' + current).classList.add('active');
+    document.getElementById('slideCounter').textContent = current + ' / ' + total;
+    document.getElementById('prevBtn').disabled = current === 1;
+    document.getElementById('nextBtn').disabled = current === total;
+    document.getElementById('progressFill').style.width = (current / total * 100) + '%';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' && current < total) changeSlide(1);
+    if (e.key === 'ArrowLeft' && current > 1) changeSlide(-1);
+  });
+</script>
+</body>
+</html>
